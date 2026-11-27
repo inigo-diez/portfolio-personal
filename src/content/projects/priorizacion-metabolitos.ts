@@ -7,8 +7,8 @@ const REPO =
 // content-inventory.md); the case study is written in E6.
 export const priorizacionMetabolitos: Project = {
   slug: 'priorizacion-metabolitos',
-  ref: '01.3',
-  collection: '01',
+  ref: '02.3',
+  collection: '02',
   title: 'Caracterización de Metabolitos Clave',
   shortTitle: 'Priorización de metabolitos',
   summary:
@@ -33,7 +33,7 @@ export const priorizacionMetabolitos: Project = {
     },
     {
       value: '5 atributos',
-      text: 'Cada coincidencia con la base curada del proyecto 01.1 recibe sus condiciones asociadas, matriz biológica, método de detección, tipo de evidencia y vínculo con la microbiota.',
+      text: 'Cada coincidencia con la base curada del proyecto 02.1 recibe sus condiciones asociadas, matriz biológica, método de detección, tipo de evidencia y vínculo con la microbiota.',
     },
   ],
   // scripts/covers.py: the bars of the README ranking figure, without its text
@@ -41,7 +41,7 @@ export const priorizacionMetabolitos: Project = {
     src: 'img/covers/priorizacion-metabolitos.webp',
     alt: 'Barras del ranking de metabolitos más sensibles al cambio experimental, de azul a rojo',
   },
-  canvas: { x: 600, y: 60, w: 260 },
+  canvas: { x: 1090, y: 60, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio (3.ª parte de la serie)', url: REPO }],

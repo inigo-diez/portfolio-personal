@@ -64,8 +64,8 @@ const allInView = (page, sel) =>
     }).length,
   }));
   check(
-    start.covers === 13 && start.labels === 4 && start.open === 0,
-    'el universo: 13 proyectos en 4 colecciones, ninguno abierto',
+    start.covers === 14 && start.labels === 5 && start.open === 0,
+    'el universo: 14 proyectos en 5 colecciones, ninguno abierto',
   );
   check(start.seen >= 6, `al entrar se ven varios proyectos enteros (${start.seen})`);
   check(
@@ -181,7 +181,7 @@ const allInView = (page, sel) =>
 
   // list view (and opening from it: a plain page change, the covers are behind the list)
   await page.locator('.hud__bar button', { hasText: 'Lista' }).click();
-  check((await page.locator('#lista-proyectos li').count()) === 13, 'la vista Lista tiene los 13 proyectos');
+  check((await page.locator('#lista-proyectos li').count()) === 14, 'la vista Lista tiene los 14 proyectos');
   await shot('03-lista');
   await page.keyboard.press('Escape');
   check(await page.locator('#lista-proyectos').isHidden(), 'Esc cierra la lista');
@@ -264,7 +264,7 @@ const allInView = (page, sel) =>
     );
   } else {
     await page.locator('[data-device="dock"]').first().focus();
-    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowDown');
+    for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowDown'); // Mi música: after the overview and the 5 collections
     await page.keyboard.press('Enter');
     await page.waitForTimeout(2600);
     check(
@@ -310,8 +310,8 @@ const allInView = (page, sel) =>
   }));
   check(page.url().endsWith('/proyectos/') && (await clean(page)), 'la pantalla crece hasta la lista de proyectos');
   check(
-    list.canvas === 'none' && list.items === 13 && list.scrolls,
-    'en móvil: lista de 13 proyectos que se desplaza, sin lienzo',
+    list.canvas === 'none' && list.items === 14 && list.scrolls,
+    'en móvil: lista de 14 proyectos que se desplaza, sin lienzo',
   );
   await page.screenshot({ path: `${OUT}/06-movil-lista.png` });
   const fig = page.locator('.canvas-page__mobile a', { hasText: 'Figuris' });

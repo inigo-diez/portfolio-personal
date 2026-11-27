@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/Complete-optimization-of-an-anlytica
 // content-inventory.md); the case study is written in E6.
 export const optimizacionMlVsRsm: Project = {
   slug: 'optimizacion-ml-vs-rsm',
-  ref: '01.5',
-  collection: '01',
+  ref: '02.5',
+  collection: '02',
   title: 'Optimización Experimental SPME-GC-MS con ML',
   shortTitle: 'RSM frente a machine learning',
   summary:
@@ -38,7 +38,7 @@ export const optimizacionMlVsRsm: Project = {
     src: 'img/covers/optimizacion-ml-vs-rsm.webp',
     alt: 'Mapas de contorno de los modelos RSM sobre el espacio de factores',
   },
-  canvas: { x: 450, y: 470, w: 260 },
+  canvas: { x: 940, y: 470, w: 260 },
   links: { repo: REPO },
   readmeTranslated: true,
   sections: [],

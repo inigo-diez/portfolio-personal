@@ -5,8 +5,8 @@ const REPO = 'https://github.com/inigo-diez/oil-market-stress-gdelt';
 // Draft (E3). Figures verified against the README (docs/audit/project-map.md, content-inventory.md).
 export const estresPetroleoGdelt: Project = {
   slug: 'estres-petroleo-gdelt',
-  ref: '02.1',
-  collection: '02',
+  ref: '03.1',
+  collection: '03',
   title: 'Predicción de Estrés en el Mercado del Petróleo con GDELT',
   shortTitle: 'Estrés del petróleo con GDELT',
   summary:
@@ -37,7 +37,7 @@ export const estresPetroleoGdelt: Project = {
     src: 'img/covers/estres-petroleo-gdelt.webp',
     alt: 'Trayectoria del WTI alrededor de conflictos armados y de sanciones',
   },
-  canvas: { x: 1140, y: 100, w: 260 },
+  canvas: { x: 1630, y: 100, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio oil-market-stress-gdelt', url: REPO }],

@@ -120,6 +120,7 @@ export const ui = {
     github: 'Ver en GitHub',
     loading: 'Cargando…',
     readme: 'README',
+    video: 'Vídeo de presentación',
     readmeTranslated: 'Traducido del inglés',
   },
   device: {
@@ -141,7 +142,7 @@ export const ui = {
     facts: 'Datos verificados',
     stack: 'Stack',
     home: 'Inicio',
-    projectsWord: 'proyectos',
+    projectsWord: (n: number) => (n === 1 ? 'proyecto' : 'proyectos'),
     chartData: 'Ver los datos',
   },
 };

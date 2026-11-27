@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/llm-electrolyzer-sensor-analyzer';
 // content-inventory.md); the case study is written in E6.
 export const analizadorSensoresLlm: Project = {
   slug: 'analizador-sensores-llm',
-  ref: '04.2',
-  collection: '04',
+  ref: '05.2',
+  collection: '05',
   title: 'Analizador LLM de Sensores en Electrolizadores',
   shortTitle: 'Analizador LLM de sensores',
   summary:
@@ -38,7 +38,7 @@ export const analizadorSensoresLlm: Project = {
     src: 'img/covers/analizador-sensores-llm.webp',
     alt: 'Sensor de presión de acero montado en una tubería industrial, con trazas de circuito en azul',
   },
-  canvas: { x: 1400, y: 630, w: 260 },
+  canvas: { x: 1890, y: 630, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio llm-electrolyzer-sensor-analyzer', url: REPO }],

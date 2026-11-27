@@ -206,9 +206,13 @@ export function CanvasPage({ restore = false }: { restore?: boolean }) {
       const c = fit(b, area);
       if (c.z >= MIN_START_Z) return c;
       const z = MIN_START_Z;
+      // Wider than the window too (2026-11-27, five collections): start from the left, the index numeral of 01
+      // clear of the window's edge (the dock only takes the bottom-left corner), and leave the right to explore.
+      const left = 24 - (b.x0 + INDEX.rule.x1) * z;
+      const centred = area.left + area.width / 2 - ((b.x0 + b.x1) / 2) * z;
       return {
         z,
-        x: area.left + area.width / 2 - ((b.x0 + b.x1) / 2) * z,
+        x: (b.x1 - b.x0 - INDEX.rule.x1) * z > innerWidth - 48 ? left : centred,
         y: area.top - b.y0 * z,
       };
     };
@@ -536,7 +540,7 @@ export function CanvasPage({ restore = false }: { restore?: boolean }) {
                 <span className="mono">{c.id}</span>
                 <h2>{c.title}</h2>
                 <p>
-                  {c.kicker} · {c.projects.length} {ui.labels.projectsWord}
+                  {c.kicker} · {c.projects.length} {ui.labels.projectsWord(c.projects.length)}
                 </p>
               </header>
               {c.projects.map((slug) => (
@@ -662,6 +666,9 @@ function ProjectGroup({
     layout.factsX === null
       ? fold(0, below + FACT_STEP * (i + 1.4), i + 1) // under «De qué va»
       : fold(layout.factsX, FACT_STEP * i, i + 1);
+  // A presentation video is the main card: at the top of the middle column, the README under it.
+  const videoH = p.video ? Math.round((layout.readme.w * 9) / 16) + 56 : 0;
+  const readmeY = p.video ? videoH + GAP : 0;
   const facts = p.facts.map((f, i) => (
     <section key={f.value} className="card sat sat--fact" style={factsAt(i)}>
       <h4>{ui.canvas.highlight}</h4>
@@ -693,6 +700,7 @@ function ProjectGroup({
             <span className="mono">{p.ref}</span>
             <span className={p.status === 'en-curso' ? 'is-ongoing' : ''}>{ui.status[p.status]}</span>
           </div>
+          {p.badge && <p className="cover__badge">{p.badge}</p>}
           <h3 className="card__title">
             <button className="cover__open" aria-expanded={open} aria-controls={`detalle-${p.slug}`} onClick={onToggle}>
               {p.shortTitle}
@@ -729,13 +737,34 @@ function ProjectGroup({
             {facts}
           </div>
         )}
+        {p.video && (
+          <section
+            className="card sat sat--video"
+            data-card
+            style={{ ...place(layout.readme.x, 0, layout.readme.w), height: videoH, ...fold(layout.readme.x, 0, 1) }}
+          >
+            <h4>{ui.canvas.video}</h4>
+            {/* only when the project is open: nothing is downloaded before (preload none, poster only) */}
+            {open && (
+              <video
+                controls
+                preload="none"
+                playsInline
+                poster={import.meta.env.BASE_URL + p.video.poster}
+                aria-label={p.video.label}
+              >
+                <source src={import.meta.env.BASE_URL + p.video.src} type="video/mp4" />
+              </video>
+            )}
+          </section>
+        )}
         <section
           className="card sat sat--readme"
           data-card
           style={{
-            ...place(layout.readme.x, 0, layout.readme.w),
+            ...place(layout.readme.x, readmeY, layout.readme.w),
             height: layout.h,
-            ...fold(layout.readme.x, 0, p.facts.length + 1),
+            ...fold(layout.readme.x, readmeY, p.facts.length + 1),
           }}
         >
           <header>

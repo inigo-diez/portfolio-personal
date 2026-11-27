@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/Analisis-Metabolomico-Estadistico-co
 // "8 notebooks" is NOT used: it was not verified.
 export const analisisMetabolomicoGcms: Project = {
   slug: 'analisis-metabolomico-gcms',
-  ref: '01.2',
-  collection: '01',
+  ref: '02.2',
+  collection: '02',
   title: 'Análisis Metabolómico Estadístico sobre Datos GC-MS',
   shortTitle: 'Análisis metabolómico GC-MS',
   summary:
@@ -38,7 +38,7 @@ export const analisisMetabolomicoGcms: Project = {
     src: 'img/covers/analisis-metabolomico-gcms.webp',
     alt: 'Perfil de intensidad medio de los dos grupos de compuestos en los 17 experimentos',
   },
-  canvas: { x: 300, y: 110, w: 260 },
+  canvas: { x: 790, y: 110, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio (2.ª parte de la serie)', url: REPO }],

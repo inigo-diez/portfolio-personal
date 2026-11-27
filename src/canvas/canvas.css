@@ -250,6 +250,13 @@
 .cover .metric b {
   font-size: 34px;
 }
+/* its own label (e.g. the event it was made for), between the reference line and the title */
+.cover__badge {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+}
 .proj.is-open .cover {
   box-shadow:
     0 0 0 1.5px var(--accent),
@@ -369,6 +376,22 @@
 }
 
 /* the README: the centre of the open project, as tall as the window allows (CanvasPage); it scrolls on its own */
+/* the presentation video: the main card of the projects that have one, above the README */
+.sat--video {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sat--video h4 {
+  margin: 0;
+}
+.sat--video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
 .sat--readme {
   display: flex;
   flex-direction: column;

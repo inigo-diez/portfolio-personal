@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/car-price-prediction-ml';
 // content-inventory.md); the case study is written in E6.
 export const precioVehiculos: Project = {
   slug: 'precio-vehiculos',
-  ref: '03.2',
-  collection: '03',
+  ref: '04.2',
+  collection: '04',
   title: 'Predicción de Precio de Vehículos de Segunda Mano',
   shortTitle: 'Precio de vehículos de segunda mano',
   summary:
@@ -38,7 +38,7 @@ export const precioVehiculos: Project = {
     src: 'img/covers/precio-vehiculos.webp',
     alt: 'Segmentación K-Means de los vehículos por kilometraje y año de producción',
   },
-  canvas: { x: 500, y: 970, w: 260 },
+  canvas: { x: 790, y: 970, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio car-price-prediction-ml', url: REPO }],

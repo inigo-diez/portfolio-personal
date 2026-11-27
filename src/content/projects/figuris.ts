@@ -5,8 +5,8 @@ const REPO = 'https://github.com/inigo-diez/Figuris';
 // Draft (E3). Figures verified against the README (docs/audit/project-map.md, content-inventory.md).
 export const figuris: Project = {
   slug: 'figuris',
-  ref: '04.1',
-  collection: '04',
+  ref: '05.1',
+  collection: '05',
   title: 'Figuris — Explicación Verificable de Figuras Científicas',
   shortTitle: 'Figuris',
   summary:
@@ -37,7 +37,7 @@ export const figuris: Project = {
     src: 'img/covers/figuris.webp',
     alt: 'Espacio de trabajo de Figuris: miniaturas de página, página con la figura recuadrada y panel de detalles',
   },
-  canvas: { x: 1100, y: 590, w: 260 },
+  canvas: { x: 1590, y: 590, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio Figuris', url: REPO }],

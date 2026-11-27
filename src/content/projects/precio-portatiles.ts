@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/laptop-price-prediction-egypt';
 // content-inventory.md); the case study is written in E6.
 export const precioPortatiles: Project = {
   slug: 'precio-portatiles',
-  ref: '03.3',
-  collection: '03',
+  ref: '04.3',
+  collection: '04',
   title: 'Predicción de Precio de Portátiles Reacondicionados (Egipto)',
   shortTitle: 'Precio de portátiles reacondicionados',
   summary:
@@ -38,7 +38,7 @@ export const precioPortatiles: Project = {
     src: 'img/covers/precio-portatiles.webp',
     alt: 'Precio predicho frente al precio real de los portátiles, con la diagonal de acierto',
   },
-  canvas: { x: 800, y: 920, w: 260 },
+  canvas: { x: 1090, y: 920, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio laptop-price-prediction-egypt', url: REPO }],

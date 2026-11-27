@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/RSM-estadistica-optimizacion-extracc
 // content-inventory.md); the case study is written in E6.
 export const optimizacionRsm: Project = {
   slug: 'optimizacion-rsm',
-  ref: '01.4',
-  collection: '01',
+  ref: '02.4',
+  collection: '02',
   title: 'Optimización de Extracción de VOCs mediante RSM',
   shortTitle: 'Extracción de VOCs con RSM',
   summary:
@@ -38,7 +38,7 @@ export const optimizacionRsm: Project = {
     src: 'img/covers/optimizacion-rsm.webp',
     alt: 'Superficies de respuesta del número de metabolitos diana según los tiempos del proceso',
   },
-  canvas: { x: 150, y: 430, w: 260 },
+  canvas: { x: 640, y: 430, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio RSM-estadistica-optimizacion-extraccion-VOCs', url: REPO }],

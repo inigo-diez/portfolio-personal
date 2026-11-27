@@ -10,7 +10,7 @@ export interface Source {
 /** Finished work vs. work still in progress (shown differently on the site). */
 export type ProjectStatus = 'terminado' | 'en-curso';
 
-export type CollectionId = '01' | '02' | '03' | '04';
+export type CollectionId = '01' | '02' | '03' | '04' | '05';
 
 /** The big number on a card and its caption. Only verified figures. */
 export interface Headline {
@@ -59,12 +59,14 @@ export interface Fact {
 
 export interface Project {
   slug: string;
-  /** Reference number inside its collection, e.g. "04.1" (Geist Mono). */
+  /** Reference number inside its collection, e.g. "05.1" (Geist Mono). */
   ref: string;
   collection: CollectionId;
   title: string;
   /** Short title for cards and the device. */
   shortTitle: string;
+  /** Its own label on the cover, e.g. the event it was made for («DATAMAD 2026 · Proyecto individual»). */
+  badge?: string;
   /** One-paragraph hook (from the approved project map). */
   summary: string;
   status: ProjectStatus;
@@ -78,6 +80,8 @@ export interface Project {
   /** Highlights: the cards of the open project on the canvas, and the list of a compact case study. */
   facts: Fact[];
   cover: { src: string; alt: string } | null;
+  /** Presentation video (paths relative to the base): the main card of the open project and of its page. */
+  video?: { src: string; poster: string; label: string };
   canvas: CanvasPlacement;
   links: { repo?: string; demo?: string; paper?: string };
   sections: CaseSection[];

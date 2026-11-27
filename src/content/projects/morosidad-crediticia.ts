@@ -24,8 +24,8 @@ const at = (t: number) => data.points.find((p) => p.t === t)!;
 
 export const morosidadCrediticia: Project = {
   slug: 'morosidad-crediticia',
-  ref: '03.1',
-  collection: '03',
+  ref: '04.1',
+  collection: '04',
   title: 'Predicción de Morosidad Crediticia — Sistema de Alerta Temprana',
   shortTitle: 'Alerta temprana de morosidad',
   summary: `Un modelo que estima qué clientes de una entidad financiera van a dejar de pagar. Al revisar la evaluación encontré que el ${share(data.records.copies, data.records.total)} de los ${int(data.records.total)} registros eran copias de otros y la rehíce sin ellos: el Random Forest es el mejor de tres modelos (AUC ${num(rf.auc)}) y el análisis del umbral muestra cuántas falsas alarmas cuesta cada punto de detección.`,
@@ -56,7 +56,7 @@ export const morosidadCrediticia: Project = {
     src: 'img/covers/morosidad-crediticia.webp',
     alt: 'Tasa de morosidad por zona geográfica',
   },
-  canvas: { x: 200, y: 930, w: 260 },
+  canvas: { x: 490, y: 930, w: 260 },
   links: { repo: REPO },
   // until Iñigo updates the README (PLAN.md, E8): it still shows the evaluation with repeated records
   readmeNote:

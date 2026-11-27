@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/wti-geopolitical-simulation-Parte-2'
 // content-inventory.md); the case study is written in E6.
 export const simulacionWtiMontecarlo: Project = {
   slug: 'simulacion-wti-montecarlo',
-  ref: '02.2',
-  collection: '02',
+  ref: '03.2',
+  collection: '03',
   title: 'Simulación del Precio WTI bajo Estrés Geopolítico',
   shortTitle: 'Simulación del WTI con Monte Carlo',
   summary:
@@ -38,7 +38,7 @@ export const simulacionWtiMontecarlo: Project = {
     src: 'img/covers/simulacion-wti-montecarlo.svg',
     alt: 'Abanicos de trayectorias simuladas del WTI en los escenarios de baja tensión, base y alta tensión',
   },
-  canvas: { x: 1440, y: 140, w: 260 },
+  canvas: { x: 1930, y: 140, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio (2.ª parte de la serie)', url: REPO }],

@@ -6,8 +6,8 @@ const REPO = 'https://github.com/inigo-diez/Mental-Health-Biomarkers-Database-1-
 // content-inventory.md); the case study is written in E6.
 export const biomarcadoresSaludMental: Project = {
   slug: 'biomarcadores-salud-mental',
-  ref: '01.1',
-  collection: '01',
+  ref: '02.1',
+  collection: '02',
   title: 'Base de Datos de Biomarcadores Metabólicos Psiquiátricos',
   shortTitle: 'Base de biomarcadores metabólicos',
   summary:
@@ -38,7 +38,7 @@ export const biomarcadoresSaludMental: Project = {
     src: 'img/covers/biomarcadores-salud-mental.webp',
     alt: 'Tabla del panel de la base de datos: metabolitos con sus etiquetas de condición, fuente y matriz',
   },
-  canvas: { x: 0, y: 70, w: 260 },
+  canvas: { x: 490, y: 70, w: 260 },
   links: { repo: REPO },
   readmeTranslated: true,
   sections: [],

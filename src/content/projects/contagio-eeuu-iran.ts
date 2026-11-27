@@ -7,8 +7,8 @@ const REPO =
 // content-inventory.md); the case study is written in E6.
 export const contagioEeuuIran: Project = {
   slug: 'contagio-eeuu-iran',
-  ref: '02.3',
-  collection: '02',
+  ref: '03.3',
+  collection: '03',
   title: 'Motor de Inferencia Bélica: Contagio Financiero EE. UU.–Irán 2026',
   shortTitle: 'Contagio EE. UU.–Irán 2026',
   summary:
@@ -39,7 +39,7 @@ export const contagioEeuuIran: Project = {
     src: 'img/covers/contagio-eeuu-iran.webp',
     alt: 'Mapa de convicción de los mercados de Polymarket por categoría y nivel de probabilidad',
   },
-  canvas: { x: 1740, y: 90, w: 260 },
+  canvas: { x: 2230, y: 90, w: 260 },
   links: { repo: REPO },
   sections: [],
   sources: [{ label: 'README del repositorio (3.ª parte de la serie)', url: REPO }],
