@@ -282,10 +282,9 @@ const allInView = (page, sel) =>
 // ── Phone: the projects list ──
 {
   console.log('\n390 × 844');
-  // screen: large, so the page does not take the phone's desktop layout (index.html) and the 390 px layout is tested
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
-    screen: { width: 1200, height: 1200 },
+    screen: { width: 390, height: 844 },
     hasTouch: true,
     isMobile: true,
   });
@@ -295,23 +294,23 @@ const allInView = (page, sel) =>
   await page.goto(B, { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
   await page.locator('.home__cta .pill').tap();
-  await page.waitForTimeout(300);
-  // mid-flight: the list page is what the window compensates (not the hidden canvas world)
-  const compensated = await page.evaluate(() => {
-    const w = document.querySelector('.canvas-page__mobile [data-world]');
-    return !!w && w.getAnimations().length > 0;
-  });
-  check(compensated, 'a mitad de camino, la lista se muestra a escala uniforme (sin estirarse)');
   await page.waitForTimeout(1000);
+  // phones (2026-11-27): Proyectos opens as a plain page of cards (no screen transition, no docked device)
   const list = await page.evaluate(() => ({
+    pages: document.querySelectorAll('.stage > [data-page]').length,
     canvas: getComputedStyle(document.querySelector('.canvas')).display,
-    items: document.querySelectorAll('.canvas-page__mobile .list-view__group li').length,
+    items: document.querySelectorAll('.canvas-page__mobile .pcard').length,
+    covers: document.querySelectorAll('.canvas-page__mobile .pcard img').length,
+    dock: [...document.querySelectorAll('[data-device="dock"]')].some((d) => d.offsetParent !== null),
     scrolls: getComputedStyle(document.documentElement).overflow !== 'hidden',
   }));
-  check(page.url().endsWith('/proyectos/') && (await clean(page)), 'la pantalla crece hasta la lista de proyectos');
   check(
-    list.canvas === 'none' && list.items === 14 && list.scrolls,
-    'en móvil: lista de 14 proyectos que se desplaza, sin lienzo',
+    page.url().endsWith('/proyectos/') && list.pages === 1 && (await clean(page)),
+    '«Ver proyectos» abre la página de proyectos',
+  );
+  check(
+    list.canvas === 'none' && list.items === 14 && list.covers === 14 && !list.dock && list.scrolls,
+    'en móvil: 14 tarjetas con portada que se desplazan, sin lienzo ni dispositivo acoplado',
   );
   await page.screenshot({ path: `${OUT}/06-movil-lista.png` });
   const fig = page.locator('.canvas-page__mobile a', { hasText: 'Figuris' });
@@ -323,9 +322,11 @@ const allInView = (page, sel) =>
   await page.goBack();
   await page.waitForTimeout(600);
   check((await page.evaluate(() => scrollY)) === y, `al volver, la lista sigue donde estaba (${y} px)`);
-  await page.locator('[data-device="dock"]').filter({ visible: true }).locator('.key--home').tap();
-  await page.waitForTimeout(1300);
-  check(page.url().endsWith('/portfolio-personal/') && (await clean(page)), 'INICIO del acoplado vuelve a la home');
+  await page.locator('.mmenu summary').filter({ visible: true }).tap();
+  await page.waitForTimeout(250);
+  await page.locator('.mmenu[open] .mmenu__panel a', { hasText: 'Inicio' }).tap();
+  await page.waitForTimeout(1000);
+  check(page.url().endsWith('/portfolio-personal/') && (await clean(page)), '«Menú» → Inicio vuelve a la home');
   console.log(`  errores de consola: ${errs.length ? errs.join(' | ') : 'ninguno'}`);
   await ctx.close();
 }

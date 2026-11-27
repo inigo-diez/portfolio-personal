@@ -1,6 +1,7 @@
 // Dev check of the iDO Pocket device (E4): drives the home device with the keyboard, touch and the mouse in headless
 // Edge, desktop + mobile, saves a screenshot per screen and reports console errors and failed checks.
-// Sobre mí, Trayectoria, Habilidades, Formación, Contacto and CV grow into their page (device docked);
+// Sobre mí, Trayectoria, Habilidades, Formación, Contacto and CV grow into their page (device docked; on phones
+// a plain page without it, since 2026-11-27);
 // Mi música and Mis libros open inside the device.
 // Usage: npm run dev (or build + preview), then: node scripts/dev/device-check.mjs [base-url] [out-dir]
 import { readFileSync } from 'node:fs';
@@ -24,10 +25,9 @@ for (const [w, h, sfx, touch] of [
   [390, 844, '-movil', true],
 ]) {
   console.log(`\n${w} × ${h}`);
-  // screen: large, so the page does not take the phone's desktop layout (index.html) and the 390 px layout is tested
   const ctx = await browser.newContext({
     viewport: { width: w, height: h },
-    screen: { width: 1200, height: 1200 },
+    screen: { width: w, height: h },
     hasTouch: touch,
     isMobile: touch,
   });
@@ -73,20 +73,28 @@ for (const [w, h, sfx, touch] of [
     await page.waitForTimeout(1000);
     const docked = await page.evaluate(() => ({
       pages: document.querySelectorAll('.stage > [data-page]').length,
-      dock: !!document.querySelector('[data-device="dock"]'),
-      focus: document.activeElement?.dataset?.device,
+      dock: [...document.querySelectorAll('[data-device="dock"]')].some((d) => d.offsetParent !== null),
+      focus: document.activeElement?.dataset?.device ?? document.activeElement?.id,
       text: parseFloat(getComputedStyle(document.querySelector('.page__main h1')).fontSize),
     }));
-    check(
-      page.url().endsWith(`/${slug}/`) && docked.pages === 1 && docked.dock && docked.focus === 'dock',
-      `→ abre la página de ${label} con el dispositivo acoplado`,
-    );
+    // phones (2026-11-27): the section opens as a plain page, without the docked device; focus on its content
+    if (touch)
+      check(
+        page.url().endsWith(`/${slug}/`) && docked.pages === 1 && !docked.dock && docked.focus === 'contenido',
+        `→ abre la página de ${label}, sin dispositivo acoplado`,
+      );
+    else
+      check(
+        page.url().endsWith(`/${slug}/`) && docked.pages === 1 && docked.dock && docked.focus === 'dock',
+        `→ abre la página de ${label} con el dispositivo acoplado`,
+      );
     await shot(`02-${slug}`);
-    await key('Escape');
+    if (touch) await page.goBack();
+    else await key('Escape');
     await page.waitForTimeout(1000);
     check(
-      page.url().endsWith('/portfolio-personal/') && (await title()) === 'iDO',
-      `Esc vuelve a la home desde ${label}`,
+      new URL(page.url()).pathname === '/portfolio-personal/' && (await title()) === 'iDO',
+      `${touch ? 'Atrás del navegador' : 'Esc'} vuelve a la home desde ${label}`,
     );
     check((await sel()) === label, `al volver, el menú está en ${label}`);
   }
@@ -139,21 +147,38 @@ for (const [w, h, sfx, touch] of [
   await key('Escape');
   await page.waitForTimeout(500);
 
-  // the docked device on a page: its list goes to another section; ATRÁS / INICIO shrink the page back
   await page.goto(B + 'formacion/?musica=no');
   await page.waitForTimeout(400);
-  await page.locator('[data-device="dock"]').focus();
-  await key('ArrowDown');
-  await key('Enter');
-  await page.waitForTimeout(300);
-  check(page.url().endsWith('/contacto/'), 'desde el dispositivo acoplado se pasa a otra sección');
-  // (at dock size the 44 px touch areas of ATRÁS and INICIO overlap; both go home)
-  await page.locator('[data-device="dock"] .key--home').click();
-  await page.waitForTimeout(1100);
-  check(
-    page.url().endsWith('/portfolio-personal/') && (await sel()) === 'Contacto',
-    'INICIO del acoplado vuelve a la home',
-  );
+  if (touch) {
+    // phones (2026-11-27): no docked device; the «Menú» button goes to another section and home
+    const menu = async (name) => {
+      await page.locator('.mmenu summary').filter({ visible: true }).tap();
+      await page.waitForTimeout(250);
+      await page.locator('.mmenu[open] .mmenu__panel a', { hasText: name }).tap();
+      await page.waitForTimeout(900);
+    };
+    await menu('Contacto');
+    check(page.url().endsWith('/contacto/'), 'desde «Menú» se pasa a otra sección');
+    await menu('Inicio');
+    check(
+      page.url().endsWith('/portfolio-personal/') && (await sel()) === 'Contacto',
+      '«Menú» → Inicio vuelve a la home, con el menú en la sección de la que vienes',
+    );
+  } else {
+    // the docked device on a page: its list goes to another section; ATRÁS / INICIO shrink the page back
+    await page.locator('[data-device="dock"]').focus();
+    await key('ArrowDown');
+    await key('Enter');
+    await page.waitForTimeout(300);
+    check(page.url().endsWith('/contacto/'), 'desde el dispositivo acoplado se pasa a otra sección');
+    // (at dock size the 44 px touch areas of ATRÁS and INICIO overlap; both go home)
+    await page.locator('[data-device="dock"] .key--home').click();
+    await page.waitForTimeout(1100);
+    check(
+      page.url().endsWith('/portfolio-personal/') && (await sel()) === 'Contacto',
+      'INICIO del acoplado vuelve a la home',
+    );
+  }
 
   // ring: tap on the axes and rotation
   await key('Home');
@@ -208,7 +233,9 @@ for (const [w, h, sfx, touch] of [
     await page.waitForTimeout(1000);
     await key('Home');
     await swipe(mx + 60, my, mx - 60, my);
-    check((await title()) === 'Sobre mí' || page.url().includes('sobre-mi'), 'deslizar a la izquierda abre');
+    // the URL first: on phones the page replaces the home at once (no transition), so the device is gone
+    await page.waitForTimeout(600);
+    check(page.url().includes('sobre-mi') || (await title()) === 'Sobre mí', 'deslizar a la izquierda abre');
     await page.goto(B + '?musica=no');
     await page.waitForTimeout(400);
     await page.locator('[data-device="hero"] .os__item', { hasText: 'Sobre mí' }).tap();

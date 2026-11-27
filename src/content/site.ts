@@ -94,6 +94,8 @@ export const ui = {
   welcome: 'Bienvenido al portfolio de', // + the full name (app/Welcome.tsx)
   primaryNav: 'Principal',
   allSections: 'Secciones',
+  /** The «Menú» button of phones (pages/MobileMenu.tsx). */
+  menu: { open: 'Menú', close: 'Cerrar', home: 'Inicio' },
   seeProjects: 'Ver proyectos',
   openCanvas: 'Vista general',
   projectsCount: (n: number, c: number) => `${n} proyectos en ${c} colecciones`,

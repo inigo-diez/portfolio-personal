@@ -215,12 +215,15 @@
 }
 
 @media (max-width: 860px) {
+  /* the earbuds' drawing reaches past the right edge (even unplugged): clipped at the window, so the page never
+     scrolls sideways (overflow: clip keeps no scroll container) */
+  .home {
+    overflow-x: clip;
+  }
   .home__header {
     height: auto;
-    padding-top: 18px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+    padding-top: 14px;
+    align-items: center;
   }
   .home__under {
     display: contents;
@@ -252,7 +255,8 @@
   .home__context {
     max-width: 27em;
     margin: 16px auto 0;
-    font-size: 13px;
+    font-size: 14px;
+    text-align: left; /* justified on desktop only (Iñigo, 2026-11-27) */
   }
   .home__stage {
     --w: min(calc(100vw - 48px), 360px);
@@ -260,10 +264,9 @@
   .home__floor {
     height: 68px;
   }
+  /* the keyboard and wheel hints mean nothing on a touch screen (Iñigo, 2026-11-27) */
   .home__keys {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    gap: 8px 14px;
+    display: none;
   }
   .home__quick {
     display: block;

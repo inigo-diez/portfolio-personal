@@ -3,6 +3,7 @@ import { href } from '../app/routes';
 import { person } from '../content/profile';
 import { topNav, ui, type SectionId } from '../content/site';
 import { ScreenFrame } from '../transition/ScreenFrame';
+import { MobileMenu } from './MobileMenu';
 import { PageDock } from './PageDock';
 import './page.css';
 
@@ -45,17 +46,16 @@ export function PageShell({
           <ul>
             {topNav().map((n) => (
               <li key={n.label}>
-                <a
-                  href={href(n.path)}
-                  aria-current={n.path === current ? 'page' : undefined}
-                >
+                <a href={href(n.path)} aria-current={n.path === current ? 'page' : undefined}>
                   {n.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+        <MobileMenu current={current} />
       </header>
+      {/* hidden on phones: the device lives on the home there (CSS) */}
       {dock && <PageDock id={dock} />}
       <main
         id="contenido"

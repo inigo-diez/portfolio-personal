@@ -30,7 +30,10 @@ function pairOf(a: Route, b: Route): Pair | null {
     [a, b],
     [b, a],
   ]) {
-    if (x.kind === 'home' && opensFromScreen(y)) return { kind: 'screen', near: x, far: y };
+    // Not on phones (Iñigo, 2026-11-27): the device lives on the home there and the pages have no docked device
+    // for the screen to land on, so a section opens as a plain page.
+    if (x.kind === 'home' && opensFromScreen(y) && !matchMedia(MOBILE).matches)
+      return { kind: 'screen', near: x, far: y };
     // The cover grows into its case study and the page shrinks back into it; not on phones (the projects are
     // a list there) and not from the List view (the covers are behind it).
     if (x.kind === 'canvas' && y.kind === 'project' && !matchMedia(MOBILE).matches) {
@@ -83,9 +86,12 @@ export function Stage({ route }: { route: Route }) {
 
   const swap = (next: Route) => {
     const cur = shownRef.current;
-    backToList.current = next.kind === 'canvas' && cur[cur.length - 1]?.kind === 'project';
+    const last = cur[cur.length - 1];
+    backToList.current = next.kind === 'canvas' && last?.kind === 'project';
     setRestoreCanvas(backToList.current);
-    setHomeEntry(undefined);
+    // phones open the sections as plain pages (no screen transition): back home, the menu still opens on the
+    // section that was left, as after the transition on desktop
+    setHomeEntry(next.kind === 'home' && last?.kind === 'page' && matchMedia(MOBILE).matches ? last.id : undefined);
     focusPage.current = true;
     setShown([next]);
   };
@@ -134,7 +140,10 @@ export function Stage({ route }: { route: Route }) {
       else begin();
       return;
     }
-    swap(route);
+    // leaving the home without a transition (phones, since 2026-11-27): Mi música's earbuds still unplug first
+    const wait = cur.length === 1 && cur[0].kind === 'home' ? prepareLeave('home') : 0;
+    if (wait) waiting.current = window.setTimeout(() => swap(route), wait);
+    else swap(route);
   }, [route]);
 
   // After React has committed the pages: start the transition, or finish it.

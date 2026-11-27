@@ -24,6 +24,10 @@ No hay fechas registradas para este proyecto.
 
 ## Registro de sesiones
 
+### 2026-11-27 (tarde)
+- **Hecho:** enlace «Abrir la aplicación» de CercaSalud (portada en grande y junto a GitHub; commit `165a1ac`, subido). Arrastrar en el lienzo ya no selecciona texto (sin commit). Versión para móvil propia (sin commit; detalle en PLAN.md → Decisiones abiertas). Tres fallos apuntados en el registro.
+- **Nuevos pendientes:** que Iñigo vea la versión móvil en su teléfono; después, commit, push y lanzar el workflow de Pages.
+
 ### 2026-11-27
 - **Hecho:** CercaSalud Madrid (DATAMAD 2026) entra como 01.1 en la colección nueva «01 Hackathones»; las cuatro colecciones de siempre pasan a 02–05 (referencias renumeradas). 01 y 02 en la misma fila (Iñigo); 02, 03 y 05 se desplazan 490 px y 04, 290 px; la vista inicial empieza por la izquierda cuando el universo no cabe a lo ancho. Portada (captura de Boadilla), etiqueta «DATAMAD 2026 · Proyecto individual», vídeo recomprimido a 720p (2,9 MB) como tarjeta principal y README de la entrega. Cifras comprobadas en `carteras.json`. `canvas-check` actualizado a 14 proyectos y 5 colecciones. Pasan typecheck, lint, build, smoke, `canvas-check`, `device-check` y `site-check`. Commit `9e7a12f` y push a `origin/main` a petición de Iñigo.
 - **Nuevos pendientes:** los tres de arriba con fecha 2026-11-27.

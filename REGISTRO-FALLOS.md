@@ -17,6 +17,11 @@ La entrada más reciente va arriba. Formato de cada entrada:
 
 Las tres primeras se apuntaron el 2026-10-21 y el 2026-10-23 en el registro del vault de Obsidian y se trasladaron aquí el 2026-10-23, sin cambiar su texto, al separar los registros por proyecto.
 
+## 2026-11-27 - Arrastrar en el lienzo seleccionaba todo el texto
+- Qué pasó: Iñigo, en Chrome sobre la web publicada, avisó de que al intentar mover el lienzo de Proyectos «se selecciona todo y se queda en azul». Reproducido: arrastrar empezando sobre una portada seleccionaba 1.126 caracteres, y un doble clic en el fondo también seleccionaba.
+- Por qué: desde E5 el lienzo se mueve con el puntero, pero nunca se le quitó la selección de texto al navegador (solo el dispositivo acoplado tenía `user-select: none`). Mis comprobadores (`canvas-check`) arrastran la cámara pero no miran si queda texto seleccionado.
+- Regla para no repetirlo: en cualquier superficie que se mueve, se hace zoom o se arrastra con el ratón, pruebo a arrastrar empezando sobre texto y sobre el fondo, y compruebo `getSelection()` en Edge y en WebKit; el texto que sí debe poder copiarse (README) se deja explícitamente seleccionable.
+
 ## 2026-11-27 - Subí CercaSalud sin el enlace a su aplicación web
 - Qué pasó: guardé la URL de la app (`links.demo`) en los datos de CercaSalud y anuncié «enlaces a la app», pero el lienzo y la página del proyecto solo pintaban `links.repo`. Lo subí dos veces así; Iñigo avisó de que faltaba https://inigo-diez.github.io/CERCASALUD-MAD/.
 - Por qué: di por hecho que un campo de los datos se mostraba sin buscar en el código dónde se usa, y en las capturas no comprobé qué enlaces aparecían.

@@ -605,25 +605,19 @@
   z-index: 10;
   background: var(--bg);
 }
-/* Phones: the docked device sits at the top of the page and scrolls with it, so it never covers the text. */
+/* Phones (Iñigo, 2026-11-27): one header line, the name and «Menú»; no docked device (it lives on the home), so
+   the content starts right under the header. */
 @media (max-width: 860px) {
   .page__header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding-top: 18px;
-  }
-  .page--docked {
-    grid-template-rows: auto auto 1fr;
+    align-items: center;
+    padding-top: 14px;
   }
   .page-dock {
-    position: static;
-    padding: 24px var(--page-x) 0;
+    display: none;
   }
   .page--docked .page__main {
     margin-left: 0;
     width: 100%;
-    padding-top: 36px;
   }
 }
 
@@ -910,4 +904,21 @@
 }
 .page__main .readme--page figure {
   margin: 1em 0 1.6em;
+}
+
+/* Phones (Iñigo, 2026-11-27). At the end of the file so they win over the desktop rules above:
+   - justified prose opens wide gaps in a narrow column: left-aligned there (justified on desktop);
+   - the content starts closer to the one-line header. */
+@media (max-width: 860px) {
+  .page__main .about__text,
+  .project__intro .lead,
+  .project__case p,
+  .project__intro .notice,
+  .project__readme > .notice {
+    text-align: left;
+    hyphens: manual;
+  }
+  .page__main {
+    padding-top: 36px;
+  }
 }

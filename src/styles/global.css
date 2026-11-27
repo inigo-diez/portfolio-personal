@@ -79,15 +79,80 @@ a {
 .topnav a[aria-current='page'] {
   color: var(--ink);
 }
+/* Phones and narrow windows (Iñigo, 2026-11-27): the row of links becomes one «Menú» button (pages/MobileMenu.tsx)
+   that opens every section full screen. Desktop keeps the top nav and never shows the button. */
+.mmenu {
+  display: none;
+}
 @media (max-width: 860px) {
-  .topnav ul {
-    flex-wrap: wrap;
-    gap: 2px 14px;
-    font-size: 12px;
+  .topnav {
+    display: none;
   }
-  .topnav a {
-    display: inline-block;
-    padding: 5px 0;
+  .mmenu {
+    display: block;
+  }
+  .mmenu summary {
+    position: relative;
+    z-index: 61; /* above its own panel, so «Cerrar» stays where «Menú» was */
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mmenu summary::-webkit-details-marker {
+    display: none;
+  }
+  .mmenu summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .mmenu__label-close,
+  .mmenu[open] .mmenu__label-open {
+    display: none;
+  }
+  .mmenu[open] .mmenu__label-close {
+    display: inline;
+  }
+  .mmenu__panel {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 84px var(--page-x) 40px;
+    background: var(--bg);
+  }
+  .mmenu__panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .mmenu__panel a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    border-bottom: 1px solid var(--line);
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .mmenu__panel a[aria-current='page'] {
+    font-weight: 500;
+    color: var(--accent-ink);
+  }
+  /* the page underneath does not scroll while the menu is open */
+  html:has(.mmenu[open]) {
+    overflow: hidden;
   }
 }
 

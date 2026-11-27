@@ -16,6 +16,7 @@ import { useSound } from '../device/sound';
 import { BooksScreen } from '../os/Books';
 import { NowPlayingScreen, SongsScreen, type PlayerHandle } from '../os/Music';
 import { MenuScreen, useListNav, type Dir } from '../os/Screen';
+import { MobileMenu } from './MobileMenu';
 import './home.css';
 
 // The menu opens (and INICIO returns) with the first entry, Sobre mí, selected (Iñigo, 2026-10-25; it was Proyectos).
@@ -305,6 +306,7 @@ export function HomePage({ entry }: { entry?: SectionId }) {
             ))}
           </ul>
         </nav>
+        <MobileMenu current="" />
       </header>
 
       <main className="home__main" id="contenido" tabIndex={-1}>

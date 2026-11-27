@@ -42,6 +42,22 @@
   text-align: justify;
   hyphens: auto;
 }
+/* phones: left-aligned, as the other prose there (Iñigo, 2026-11-27) */
+@media (max-width: 860px) {
+  .readme p,
+  .readme li,
+  .readme blockquote,
+  .readme figcaption {
+    text-align: left;
+    hyphens: manual;
+  }
+  /* a long URL breaks wherever it must instead of widening the page */
+  .readme a,
+  .readme p code,
+  .readme li code {
+    overflow-wrap: anywhere;
+  }
+}
 .readme p[align='center'] {
   text-align: center;
 }

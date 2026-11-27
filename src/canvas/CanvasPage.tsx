@@ -624,12 +624,13 @@ export function CanvasPage({ restore = false }: { restore?: boolean }) {
         <ProjectList />
       </section>
 
-      {/* Phones: the projects as a list page, with the device docked like on the other pages (CSS picks it). */}
+      {/* Phones: the projects as a page of cards (CSS picks it); its docked device is hidden there like on the
+          other pages (Iñigo, 2026-11-27) */}
       <div className="canvas-page__mobile">
         <PageShell current="proyectos/" dock="proyectos">
           <h1>{ui.canvas.title}</h1>
           <p className="lead">{ui.projectsCount(TOTAL_PROJECTS, collections.length)}</p>
-          <ProjectList />
+          <ProjectCards />
         </PageShell>
       </div>
     </div>
@@ -816,7 +817,62 @@ function Readme({ slug, active }: { slug: string; active: boolean }) {
   );
 }
 
-/** The same content as the canvas, as a conventional list (List view on desktop, the projects page on phones). */
+/**
+ * Phones (Iñigo, 2026-11-27): the projects as cards, one under another and grouped by collection: cover, title,
+ * headline figure and, for a project with a published app, its link. The card opens the project's page; the app
+ * link is a sibling of the card's link (links cannot nest).
+ */
+function ProjectCards() {
+  return (
+    <>
+      {collections.map((c) => (
+        <section key={c.id} className="pcards" aria-labelledby={`pcards-${c.id}`}>
+          <h2 id={`pcards-${c.id}`}>
+            <span className="mono">{c.id}</span> {c.title}
+          </h2>
+          <ul>
+            {c.projects.map((slug) => {
+              const p = projectBySlug(slug)!;
+              return (
+                <li key={slug} className="pcard">
+                  <a className="pcard__main" href={href(`proyectos/${slug}/`)}>
+                    {p.cover && (
+                      <img
+                        src={import.meta.env.BASE_URL + p.cover.src}
+                        alt=""
+                        width={COVER.w * 2}
+                        height={240}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    <span className="pcard__top">
+                      <span className="mono">{p.ref}</span>
+                      <span className={p.status === 'en-curso' ? 'is-ongoing' : ''}>{ui.status[p.status]}</span>
+                    </span>
+                    {p.badge && <span className="pcard__badge">{p.badge}</span>}
+                    <span className="pcard__title">{p.shortTitle}</span>
+                    <span className="pcard__metric">
+                      <b>{p.headline.value}</b>
+                      <span>{p.headline.label}</span>
+                    </span>
+                  </a>
+                  {p.links.demo && (
+                    <a className="pcard__app" href={p.links.demo} target="_blank" rel="noopener">
+                      {ui.canvas.demo} ↗
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </>
+  );
+}
+
+/** The same content as the canvas, as a conventional list (the List view on desktop). */
 function ProjectList() {
   return (
     <>
