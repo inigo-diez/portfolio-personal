@@ -24,6 +24,9 @@ No hay fechas registradas para este proyecto.
 
 ## Registro de sesiones
 
+### 2026-11-27 (noche)
+- **Hecho:** CV actualizado: teléfono, sección «Hackathones» (DATAMAD 2026 – CercaSalud MAD, enlazada a la app; sustituye a «Intereses profesionales», que no cabía junto a ella) y dos técnicas nuevas (Optimización, Series temporales). Fuente editable recuperada: es `_reference/old-portfolio/assets/resume/cv.html` (reproduce el PDF publicado sin diferencias de texto); la versión nueva está en `materials/cv/fuente/resume/cv.html` y el PDF, en `materials/cv/Inigo_Diez_Osua_cv_2026-11-27.pdf`. `public/cv.pdf` y `public/img/cv-preview.webp` actualizados, sin commit. Columna derecha sin cambios (las propuestas de titular, «formación práctica», «registros» y vehículos siguen sin decidir).
+
 ### 2026-11-27 (tarde)
 - **Hecho:** enlace «Abrir la aplicación» de CercaSalud (portada en grande y junto a GitHub; commit `165a1ac`, subido). Arrastrar en el lienzo ya no selecciona texto (sin commit). Versión para móvil propia (sin commit; detalle en PLAN.md → Decisiones abiertas). Tres fallos apuntados en el registro.
 - **Nuevos pendientes:** que Iñigo vea la versión móvil en su teléfono; después, commit, push y lanzar el workflow de Pages.
