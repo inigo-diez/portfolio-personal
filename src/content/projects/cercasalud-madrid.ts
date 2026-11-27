@@ -22,14 +22,16 @@ export const cercasaludMadrid: Project = {
   tags: ['Datos abiertos', 'Análisis geoespacial', 'Optimización', 'Visualización'],
   stack: ['Python', 'GeoPandas', 'R5 (r5py)', 'SciPy · HiGHS', 'deck.gl'],
   headline: { value: '51.489', label: 'personas pasarían a tener un centro a 30 min o menos' },
+  // 2026-11-27 (Iñigo): one highlight says it reached the final phase; it replaces «Celdas de 100 m» (now in the
+  // README). Final day and place: historico/DATAMAD2026_CONTEXT.md of the DATAMAD26 project.
   facts: [
+    {
+      value: 'Fase final',
+      text: 'CercaSalud Madrid llegó a la fase final de DATAMAD 2026, la hackathon de datos abiertos de la Comunidad de Madrid, como proyecto individual. La final presencial se celebró el 26 de noviembre de 2026 en el campus de Vicálvaro de la URJC.',
+    },
     {
       value: '51.489 frente a 9.421',
       text: 'Escenario hipotético de tres nuevos centros de atención primaria: personas que pasarían a tener uno a 30 minutos o menos en transporte público (incluido ir andando), de 9 a 13 h, con las zonas que elige el modelo frente a una regla simple con el mismo número de zonas.',
-    },
-    {
-      value: 'Celdas de 100 m',
-      text: 'La población de las secciones censales del INE se reparte en celdas de 100 m, y los tiempos se calculan con R5 sobre la red peatonal de OpenStreetMap y los horarios GTFS del Consorcio Regional de Transportes.',
     },
     {
       value: '3 análisis',

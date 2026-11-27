@@ -17,6 +17,11 @@ La entrada más reciente va arriba. Formato de cada entrada:
 
 Las tres primeras se apuntaron el 2026-10-21 y el 2026-10-23 en el registro del vault de Obsidian y se trasladaron aquí el 2026-10-23, sin cambiar su texto, al separar los registros por proyecto.
 
+## 2026-11-27 - Coloqué Hackathones en una fila propia y dejé un hueco que Iñigo corrigió
+- Qué pasó: en la maqueta de la colección «01 Hackathones» la puse en una fila nueva encima de todo, con una sola tarjeta. Quedaba un hueco a la derecha y el resto bajaba. Lo señalé como pregunta, pero entregué esa versión; Iñigo pidió que la 02 estuviera al lado de la 01.
+- Por qué: elegí la colocación que no movía nada de lo existente, en vez de la que mantenía la composición del universo (colecciones lado a lado, sin filas vacías).
+- Regla para no repetirlo: al añadir algo al lienzo, la primera maqueta respeta la composición (sin filas ni columnas vacías), aunque haya que desplazar colecciones; si eso cambia el encuadre inicial, lo compruebo a 1280, 1366 y 1440 px antes de enseñarlo.
+
 ## 2026-10-25 - Dije que un enlace del CV «se rompería» sin comprobarlo
 - Qué pasó: al cambiar el enlace «Visita mi portfolio» del CV, afirmé que el del certificado de LangChain (`/assets/certificates/...`) se rompería. Iñigo preguntó por qué. Al comprobarlo, hoy responde 200 con el PDF correcto; solo dejaría de funcionar cuando el portfolio antiguo deje de publicarse (E8). Además, tras dar por «publicado» el portfolio nuevo, el CV de la web seguía con el enlace antiguo porque mi cambio estaba solo en local.
 - Por qué: deduje el efecto de la estructura de rutas del sitio nuevo sin hacer una petición al enlace, y presenté un riesgo futuro como un fallo actual.

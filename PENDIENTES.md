@@ -17,8 +17,17 @@ No hay fechas registradas para este proyecto.
 - [ ] Pasada a mano en el navegador de girar, abrir un proyecto y volver a la home; si se siente fluido, E7 se cierra (PLAN.md → Decisiones abiertas → E7). *Anotado el 2026-10-23.*
 - [ ] Revisar la traducción al castellano de los dos README en inglés (PLAN.md → Decisiones tomadas, respuestas a los placeholders). *Anotado el 2026-10-23.*
 - [ ] Elegir las canciones de Mi música: Iñigo lo deja para el final, cuando haya una versión casi completa del proyecto y pueda ver el conjunto antes de decidir qué cambiar. *Anotado el 2026-10-23.*
+- [ ] Iñigo: lanzar el workflow «Deploy to GitHub Pages» (Actions → Run workflow) para publicar `9e7a12f`; hasta entonces la web sigue sin CercaSalud (comprobado: `/proyectos/cercasalud-madrid/` da 404). *Anotado el 2026-11-27.*
+- [ ] CercaSalud Madrid, lo que falta (PLAN.md → Decisiones abiertas → Hackathones): página con vídeo y recorrido, sección «Hackathones» del dispositivo, entrada en Trayectoria y tres respuestas de Iñigo. *Anotado el 2026-11-27.*
+- [ ] README nuevo de CercaSalud (`materials/cercasalud-readme/README.md` + `docs/img/`): ya se ve en el portfolio (sin commit); falta que Iñigo lo suba a su repositorio CERCASALUD-MAD con sus tres imágenes para que «Ver en GitHub» muestre lo mismo. *Anotado el 2026-11-27.*
+- [ ] Cambios sin commit de una sesión anterior, fuera del commit por decisión de Iñigo: `public/og-linkedin.png`, `scripts/og-linkedin.mjs` y su uso en `scripts/prerender.mjs`. *Anotado el 2026-11-27.*
 
 ## Registro de sesiones
+
+### 2026-11-27
+- **Hecho:** CercaSalud Madrid (DATAMAD 2026) entra como 01.1 en la colección nueva «01 Hackathones»; las cuatro colecciones de siempre pasan a 02–05 (referencias renumeradas). 01 y 02 en la misma fila (Iñigo); 02, 03 y 05 se desplazan 490 px y 04, 290 px; la vista inicial empieza por la izquierda cuando el universo no cabe a lo ancho. Portada (captura de Boadilla), etiqueta «DATAMAD 2026 · Proyecto individual», vídeo recomprimido a 720p (2,9 MB) como tarjeta principal y README de la entrega. Cifras comprobadas en `carteras.json`. `canvas-check` actualizado a 14 proyectos y 5 colecciones. Pasan typecheck, lint, build, smoke, `canvas-check`, `device-check` y `site-check`. Commit `9e7a12f` y push a `origin/main` a petición de Iñigo.
+- **Nuevos pendientes:** los tres de arriba con fecha 2026-11-27.
+- **Nota:** este archivo no recogía las sesiones del 2026-10-24 y el 2026-10-25 (ver `git log`: Mis libros, versión de escritorio en móviles, menú que abre en Sobre mí).
 
 ### 2026-10-23 (sesiones posteriores)
 - **Hecho (reconstruido de PLAN.md, la ficha de E7 y `git log`; esas sesiones no se apuntaron aquí):** E5 aprobada y commit local `9e2a88c`. Respondidos los placeholders de E6 y traducidos los dos README en inglés. Iñigo da E6 por completada (solo `morosidad-crediticia` tiene el caso de estudio completo). E7, entregas 1–3: logo «iDO», rendimiento, lienzo, sonidos, menú sin vuelta, nombre «iDO Pocket», tipografía y revisión página por página.

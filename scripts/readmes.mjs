@@ -31,6 +31,12 @@ fs.mkdirSync(OUT, { recursive: true });
 const D = 'C:/Users/usuario/Documents/PROYECTOS GITHUB';
 const K = 'C:/Users/usuario/Desktop/2020-2026';
 const LOCAL = {
+  // README rewritten for the portfolio on 2026-11-27 (Iñigo), with its images in docs/img/; source of
+  // _reference/readmes/CERCASALUD-MAD.md. Not on GitHub until Iñigo uploads it to his repository.
+  'cercasalud-madrid': {
+    root: path.join(ROOT, 'materials/cercasalud-readme'),
+    check: 'README nuevo (2026-11-27), aún no publicado en el repositorio',
+  },
   figuris: { root: `${D}/scientific-figure-intelligence`, check: 'README idéntico (repositorio git local)' },
   'morosidad-crediticia': {
     root: `${K}/Curso/archive (2)`,
