@@ -54,6 +54,7 @@ export const canvasListScroll = () => sessionListScroll;
 // Layout of an opened project around its cover (world px, from the cover's top-left corner). The cover is
 // 260 × 300 (canvas.css); the cards it unfolds into keep these sizes.
 const COVER = { w: 260, h: 300 };
+const APP_LINK_H = 44; // extra height of a cover with the link to its published app
 // Prerendered HTML has no viewport: frame the universe (from the content data) in a 1440 × 900 window until
 // the client measures.
 const UNIVERSE = {
@@ -661,7 +662,10 @@ function ProjectGroup({
   const fold = (dx: number, dy: number, i: number) =>
     ({ '--fx': `${-dx}px`, '--fy': `${-dy}px`, '--i': i }) as CSSProperties;
   const place = (dx: number, dy: number, w: number) => ({ left: x + dx, top: y + dy, width: w });
-  const below = COVER.h + GAP; // «De qué va», under the cover
+  // a project with a published app shows its link, large, under the headline figure (Iñigo, 2026-11-27): its
+  // cover grows by that line
+  const coverH = COVER.h + (p.links.demo ? APP_LINK_H : 0);
+  const below = coverH + GAP; // «De qué va», under the cover
   const factsAt = (i: number) =>
     layout.factsX === null
       ? fold(0, below + FACT_STEP * (i + 1.4), i + 1) // under «De qué va»
@@ -684,7 +688,7 @@ function ProjectGroup({
         data-cover
         data-slug={p.slug}
         data-collection={p.collection}
-        style={{ left: x, top: y, width: COVER.w, height: COVER.h }}
+        style={{ left: x, top: y, width: COVER.w, height: coverH }}
       >
         {/* the cover image (scripts/covers.py), decorative next to the title and figure; TODO(content): the
             projects without one keep an empty frame with their reference number */}
@@ -710,6 +714,11 @@ function ProjectGroup({
             <b>{p.headline.value}</b>
             <span>{p.headline.label}</span>
           </div>
+          {p.links.demo && (
+            <a className="cover__app" href={p.links.demo} target="_blank" rel="noopener">
+              {ui.canvas.demo} ↗
+            </a>
+          )}
         </div>
       </article>
 
@@ -770,6 +779,11 @@ function ProjectGroup({
           <header>
             <h4>{ui.canvas.readme}</h4>
             {p.readmeTranslated && <span className="sat__note">{ui.canvas.readmeTranslated}</span>}
+            {p.links.demo && (
+              <a href={p.links.demo} target="_blank" rel="noopener">
+                {ui.canvas.demo} ↗
+              </a>
+            )}
             {p.links.repo && (
               <a href={p.links.repo} target="_blank" rel="noopener">
                 {ui.canvas.github} ↗

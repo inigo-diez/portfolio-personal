@@ -395,10 +395,22 @@ export function SectionPage({ id }: { id: PageId }) {
 export function ProjectPage({ slug }: { slug: string }) {
   const p = projectBySlug(slug)!;
   const caseStudy = p.sections.length > 0;
-  const repo = p.links.repo && (
+  const demo = p.links.demo && (
+    <a className="text-link" href={p.links.demo} target="_blank" rel="noopener">
+      {ui.canvas.demo} ↗
+    </a>
+  );
+  const github = p.links.repo && (
     <a className="text-link" href={p.links.repo} target="_blank" rel="noopener">
       {ui.canvas.github} ↗
     </a>
+  );
+  // the published app (if any) and the repository, side by side
+  const repo = (demo || github) && (
+    <span className="project__links">
+      {demo}
+      {github}
+    </span>
   );
   return (
     <PageShell current="proyectos/" layered wide>

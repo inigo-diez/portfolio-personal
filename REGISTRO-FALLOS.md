@@ -17,6 +17,11 @@ La entrada más reciente va arriba. Formato de cada entrada:
 
 Las tres primeras se apuntaron el 2026-10-21 y el 2026-10-23 en el registro del vault de Obsidian y se trasladaron aquí el 2026-10-23, sin cambiar su texto, al separar los registros por proyecto.
 
+## 2026-11-27 - Subí CercaSalud sin el enlace a su aplicación web
+- Qué pasó: guardé la URL de la app (`links.demo`) en los datos de CercaSalud y anuncié «enlaces a la app», pero el lienzo y la página del proyecto solo pintaban `links.repo`. Lo subí dos veces así; Iñigo avisó de que faltaba https://inigo-diez.github.io/CERCASALUD-MAD/.
+- Por qué: di por hecho que un campo de los datos se mostraba sin buscar en el código dónde se usa, y en las capturas no comprobé qué enlaces aparecían.
+- Regla para no repetirlo: cuando añado un campo o un valor nuevo a los datos de un proyecto, busco con Grep dónde se pinta ese campo y lo veo en una captura del lienzo y de la página antes de subirlo.
+
 ## 2026-11-27 - Coloqué Hackathones en una fila propia y dejé un hueco que Iñigo corrigió
 - Qué pasó: en la maqueta de la colección «01 Hackathones» la puse en una fila nueva encima de todo, con una sola tarjeta. Quedaba un hueco a la derecha y el resto bajaba. Lo señalé como pregunta, pero entregué esa versión; Iñigo pidió que la 02 estuviera al lado de la 01.
 - Por qué: elegí la colocación que no movía nada de lo existente, en vez de la que mantenía la composición del universo (colecciones lado a lado, sin filas vacías).

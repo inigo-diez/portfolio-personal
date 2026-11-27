@@ -835,6 +835,12 @@
   margin: 20px 0 0;
   font-size: 15px;
 }
+/* a project's links: its published app (if any) and its repository */
+.project__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
 
 /* project page (E8, 2026-10-24): a wider column for the full README; the introduction and the case study keep
    the reading width of the other pages; the project's prose is justified */
@@ -876,6 +882,15 @@
 .project__readme-head a {
   margin-left: auto;
   font-size: 14px;
+}
+/* the links (app, repository) go to the right as one group, in the link style, not the grey note's */
+.project__readme-head .project__links {
+  margin-left: auto;
+  font-size: 14px;
+  color: inherit;
+}
+.project__readme-head .project__links a {
+  margin-left: 0;
 }
 .page__main .readme--page {
   margin-top: 8px;

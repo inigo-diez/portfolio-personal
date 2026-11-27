@@ -118,6 +118,7 @@ export const ui = {
     about: 'De qué va',
     highlight: 'Destacado',
     github: 'Ver en GitHub',
+    demo: 'Abrir la aplicación',
     loading: 'Cargando…',
     readme: 'README',
     video: 'Vídeo de presentación',
